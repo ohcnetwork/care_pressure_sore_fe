@@ -21,5 +21,11 @@ export default defineConfig({
       output: { format: "esm" },
     },
   },
-  preview: { port: 4179, host: "127.0.0.1", cors: true },
+  preview: {
+    port: Number(process.env.PORT) || 4179,
+    strictPort: !!process.env.PORT,
+    host: "127.0.0.1",
+    allowedHosts: true,
+    cors: true,
+  },
 });
