@@ -21,7 +21,7 @@ This directory is a standalone local Git repository, like Dental. The host ignor
 
 ## Remote build
 
-Dental's Vite 6 federation setup is used, with scoped plain CSS and shared React/React DOM/react-i18next. Build output is `dist/assets/remoteEntry.js`, alongside the chunks, stylesheet, locale, and original SVGs. `npm run preview` serves it at port 4179. Production configuration must use slug `care_pressure_sore_fe` and the deployed remote entry URL. Local discovery is development-only.
+Dental's Vite 6 federation setup is used, with scoped plain CSS and shared React/React DOM/react-i18next. Build output is `dist/assets/remoteEntry.js`, alongside the chunks, stylesheet, locale, and original SVGs. `npm run preview` serves it at port 4179. To serve a rebuilding remote instead, run `portless` here (or `npm run dev`): it builds, watches, and serves the remote at `https://care-pressure-sore.localhost/assets/remoteEntry.js` (`http://127.0.0.1:4179` with `npm run dev`). Production configuration must use slug `care_pressure_sore_fe` and the deployed remote entry URL. Local discovery is development-only.
 
 Plugin-owned integration tests (run from the `care_fe` root using its installed Playwright runner):
 
