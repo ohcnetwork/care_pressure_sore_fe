@@ -1,0 +1,14 @@
+{
+  "id": "care_pressure_sore_fe",
+  "name": "CARE Pressure Sore",
+  "description": "Pressure sore documentation for CARE questionnaires. Mark sore locations on front and back body maps and record dimensions, exudate, tissue type and notes for each sore.",
+  "publisher": "ohcnetwork",
+  "license": "MIT",
+  "icon": "https://care-3-1.care-pressure-sore-fe.pages.dev/icon.svg",
+  "categories": ["clinical", "nursing", "questionnaire"],
+  "frontend": {
+    "url": "https://care-3-1.care-pressure-sore-fe.pages.dev/assets/remoteEntry.js",
+    "name": "care_pressure_sore_fe",
+    "plug": "care_pressure_sore_fe"
+  }
+}
