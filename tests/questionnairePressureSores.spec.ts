@@ -106,12 +106,12 @@ test("pressure sore groups preserve independent sores, validate dimensions and s
         .first(),
     ).toBeVisible();
     await first.getByRole("spinbutton", { name: "Width (cm)" }).fill("1.5");
-    await first
-      .getByRole("combobox", { name: "Exudate amount" })
-      .selectOption("light");
-    await first
-      .getByRole("combobox", { name: "Tissue type" })
-      .selectOption("granulation");
+    await first.getByRole("combobox", { name: "Exudate amount" }).click();
+    await page.getByRole("option", { name: "Light", exact: true }).click();
+    await first.getByRole("combobox", { name: "Tissue type" }).click();
+    await page
+      .getByRole("option", { name: "Granulation", exact: true })
+      .click();
     await first.getByRole("textbox", { name: "Notes" }).fill("First sore");
     await chart.getByRole("button", { name: "Add sore", exact: true }).click();
     const second = chart.getByRole("region", { name: "Sore 2", exact: true });
@@ -123,7 +123,7 @@ test("pressure sore groups preserve independent sores, validate dimensions and s
     await chart
       .getByRole("button", { name: "Remove sore 3", exact: true })
       .click();
-    await expect(chart.locator(".ps-sore")).toHaveCount(2);
+    await expect(chart.locator('[data-slot="pressure-sore"]')).toHaveCount(2);
     await expect(mapRegion).toHaveAttribute(
       "aria-label",
       "Posterior Left Foot: 2 recorded",
@@ -198,7 +198,9 @@ test("pressure sore groups preserve independent sores, validate dimensions and s
     );
     await expect(chart.getByText("First sore", { exact: true })).toBeVisible();
     await expect(chart.getByText("Second sore", { exact: true })).toBeVisible();
-    await expect(chart.locator(".ps-area strong")).toHaveText(["3", "0"]);
+    await expect(
+      chart.locator('[data-slot="pressure-sore-area"] strong'),
+    ).toHaveText(["3", "0"]);
     await expect(chart.locator("input,select,textarea,button")).toHaveCount(0);
     await page.screenshot({
       path: "apps/care_pressure_sore_fe/output/playwright/pressure-sore-saved-response.png",
@@ -360,7 +362,9 @@ for (const mode of ["local", "remote"] as const) {
     const chart = page.locator(".care-pressure-sore-fe").first();
     await expect(chart.getByText("First sore", { exact: true })).toBeVisible();
     await expect(chart.getByText("Second sore", { exact: true })).toBeVisible();
-    await expect(chart.locator(".ps-area strong")).toHaveText(["3", "0"]);
+    await expect(
+      chart.locator('[data-slot="pressure-sore-area"] strong'),
+    ).toHaveText(["3", "0"]);
     await expect(
       chart.locator('path[data-region="posterior_left_foot"]'),
     ).toHaveAttribute("data-recorded", "true");

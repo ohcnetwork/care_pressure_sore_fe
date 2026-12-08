@@ -1,22 +1,30 @@
-import { useTranslation } from "../hooks/useTranslation";
-import "../style/index.css";
-import type { GroupBuilderProps } from "../types/host";
+import { useId } from "react";
+
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+
+import { useTranslation } from "@/hooks/useTranslation";
+
+import { PLUG_ROOT_CLASS } from "@/lib/plug-root";
+import "@/style/index.css";
+import type { GroupBuilderProps } from "@/types/host";
 
 export default function PressureSoreBuilder({
   question,
   onChange,
 }: GroupBuilderProps) {
   const { t } = useTranslation();
+  const labelId = useId();
   return (
-    <div className="care-pressure-sore-fe">
-      <label className="ps-required">
-        <input
-          type="checkbox"
+    <div className={PLUG_ROOT_CLASS}>
+      <Label className="w-fit">
+        <Checkbox
+          aria-labelledby={labelId}
           checked={!!question.required}
-          onChange={(event) => onChange({ required: event.target.checked })}
+          onCheckedChange={(checked) => onChange({ required: checked })}
         />
-        {t("require_sore")}
-      </label>
+        <span id={labelId}>{t("require_sore")}</span>
+      </Label>
     </div>
   );
 }

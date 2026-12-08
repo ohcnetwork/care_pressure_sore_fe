@@ -1,9 +1,25 @@
+import { PlusIcon } from "lucide-react";
 import { useId, useState } from "react";
 
-import { useTranslation } from "../hooks/useTranslation";
-import { answer, canEdit, choiceOptions } from "../lib/group";
-import "../style/index.css";
-import type { GroupInputProps } from "../types/host";
+import { Button } from "@/components/ui/button";
+import { Empty, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
+import { Field, FieldLabel } from "@/components/ui/field";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+import { useTranslation } from "@/hooks/useTranslation";
+
+import { answer, canEdit, choiceOptions } from "@/lib/group";
+import { PLUG_ROOT_CLASS } from "@/lib/plug-root";
+import { cn } from "@/lib/utils";
+import "@/style/index.css";
+import type { GroupInputProps } from "@/types/host";
+
 import { BodyMap } from "./BodyMap";
 import { SoreRow } from "./SoreRow";
 
@@ -20,10 +36,17 @@ export default function PressureSoreInput({
   const canAdd =
     !disabled && canEdit(fields.region) && options.includes(selected);
   return (
-    <div className="care-pressure-sore-fe">
-      {!disabled && <p className="ps-help">{t("instructions")}</p>}
-      <div className="ps-layout">
-        <div className="ps-anatomy">
+    <div
+      className={cn(PLUG_ROOT_CLASS, "flex min-w-0 flex-col gap-4 text-sm")}
+      data-slot="pressure-sore-chart"
+    >
+      {!disabled && (
+        <p className="text-muted-foreground print:hidden">
+          {t("instructions")}
+        </p>
+      )}
+      <div className="grid items-start gap-5 sm:grid-cols-[minmax(240px,340px)_minmax(0,1fr)] print:block">
+        <div className="bg-soft-background mx-auto flex w-full max-w-[340px] flex-col gap-4 rounded-lg border p-4 sm:max-w-none print:mb-3 print:max-w-[260px]">
           <BodyMap
             selected={selected}
             options={options}
@@ -31,56 +54,82 @@ export default function PressureSoreInput({
             disabled={disabled || !canEdit(fields.region)}
             onSelect={setSelected}
           />
-          <div className="ps-legend">
-            <span className="ps-recorded-key">{t("recorded")}</span>
+          <div className="text-muted-foreground flex flex-wrap gap-3 text-xs">
+            <LegendKey className="border-orange-800 bg-orange-300">
+              {t("recorded")}
+            </LegendKey>
             {!disabled && (
-              <span className="ps-selected-key">{t("selected")}</span>
+              <LegendKey className="border-primary-800 bg-primary-300">
+                {t("selected")}
+              </LegendKey>
             )}
           </div>
           {!disabled && (
-            <div className="ps-add">
-              <label htmlFor={selectId}>{t("region")}</label>
-              <select
-                id={selectId}
+            <Field className="gap-2 print:hidden">
+              <FieldLabel htmlFor={selectId}>{t("region")}</FieldLabel>
+              <Select
                 value={options.includes(selected) ? selected : ""}
-                onChange={(event) => setSelected(event.target.value)}
+                onValueChange={(value) => setSelected(value)}
                 disabled={!canEdit(fields.region)}
               >
-                <option value="">{t("choose_region")}</option>
-                {options.map((value) => (
-                  <option key={value} value={value}>
-                    {t(value)}
-                  </option>
-                ))}
-              </select>
-              <button
+                <SelectTrigger id={selectId} className="w-full">
+                  <SelectValue placeholder={t("choose_region")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {options.map((value) => (
+                    <SelectItem key={value} value={value}>
+                      {t(value)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Button
                 type="button"
-                className="ps-primary"
                 disabled={!canAdd}
                 onClick={() => {
                   if (canAdd) addRow({ region: answer(selected) });
                 }}
               >
+                <PlusIcon />
                 {t("add_sore")}
-              </button>
-            </div>
+              </Button>
+            </Field>
           )}
         </div>
-        <div className="ps-rows" aria-live="polite">
+        <div className="grid min-w-0 gap-3 print:block" aria-live="polite">
           {rows.length ? (
             rows.map((row, index) => (
               <SoreRow
-                key={index}
+                key={row.key}
                 row={row}
                 number={index + 1}
                 disabled={disabled}
               />
             ))
           ) : (
-            <p className="ps-empty">{t("no_sores")}</p>
+            <Empty className="py-10">
+              <EmptyHeader>
+                <EmptyDescription>{t("no_sores")}</EmptyDescription>
+              </EmptyHeader>
+            </Empty>
           )}
         </div>
       </div>
     </div>
+  );
+}
+
+function LegendKey({
+  className,
+  children,
+}: {
+  className: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <span aria-hidden="true" className={cn("size-2.5 border", className)} />
+      {children}
+    </span>
   );
 }

@@ -2,6 +2,14 @@
 
 An encounter/patient questionnaire group with the original CARE front and back body maps. Select a location, add a sore, and record dimensions, exudate, tissue type and notes. Multiple sores in a region remain independent rows. The same renderer displays stored answers and prints a text summary alongside the diagrams.
 
+## CARE compatibility
+
+| Branch     | CARE versions |
+| ---------- | ------------- |
+| `care-3.1` | 3.1 and later |
+
+This plugin follows CARE's [compatibility-branch model](https://openhealthcarenetwork.atlassian.net/wiki/spaces/CareEngineering/pages/19038441/Care+Versioning#Care-Plugin-Versioning). A `care-X.Y` branch names the lowest CARE version it supports, and stays current until a CARE release changes the plugin interface and a new `care-X.Z` branch starts. Releases within a branch use semantic versioning and immutable tags. Deploy the newest branch that does not exceed your CARE version.
+
 ## Saved data
 
 See [SCHEMA.md](SCHEMA.md) for fields, validation, empty/zero behavior, and a submitted result. The authoritative definition is `src/lib/group.ts`. The plugin uses CARE's ordinary questionnaire answers; it adds no backend endpoint.
@@ -15,13 +23,22 @@ npm test
 npm run typecheck
 npm run lint
 npm run build
+npm run guard
 ```
 
 This directory is a standalone local Git repository, like Dental. The host ignores `apps/`; publish the plugin from this directory when ready.
 
+## Styling
+
+The plugin uses CARE's own UI components and design tokens, so it matches the surrounding page and follows CARE's theme (dark mode, colour-vision and high-contrast modes, and any deployment palette).
+
+- `src/components/ui/` holds copies of the CareUI components shipped in `care_fe/src/components/ui/`, made with care_fe's `npm run clone-component -- @/components/ui/<name> care_pressure_sore_fe`. Do not edit them, except where marked as a plugin adaptation: portalled popups mount in the plug root (`src/lib/plug-root.ts`) so the scoped stylesheet still reaches them. Re-clone with `--force` to pick up CARE updates.
+- `src/style/careui.css` maps Tailwind utilities to CARE's tokens as a reference only (`bg-primary` → `var(--primary)`); it declares no token of its own. Copy its blocks again from `care_fe/src/style/careui.css` when CARE's theme changes.
+- The production stylesheet is scoped to `.care-pressure-sore-fe` so its utilities cannot restyle CARE. `npm run guard` checks the build: every rule is scoped, no CareUI token is redeclared, and no chunk calls hooks on a bundled React.
+
 ## Remote build
 
-Dental's Vite 6 federation setup is used, with scoped plain CSS and shared React/React DOM/react-i18next. Build output is `dist/assets/remoteEntry.js`, alongside the chunks, stylesheet, locale, and original SVGs. `npm run preview` serves it at port 4179. Production configuration must use slug `care_pressure_sore_fe` and the deployed remote entry URL. Local discovery is development-only.
+Build output is `dist/assets/remoteEntry.js`, alongside the chunks, stylesheet, locale, and original SVGs. `npm run preview` serves it at port 4179. Production configuration must use slug `care_pressure_sore_fe` and the deployed remote entry URL. Local discovery is development-only.
 
 Plugin-owned integration tests (run from the `care_fe` root using its installed Playwright runner):
 

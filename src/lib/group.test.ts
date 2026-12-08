@@ -153,6 +153,7 @@ test("older schemas omit optional fields without adding requirements", () => {
 test("hidden and protected fields cannot leak through the map or be removed", () => {
   const region = field("region", "anterior_head");
   const row: GroupRow = {
+    key: 0,
     fields: { region, description: null },
     onChange: () => {},
     remove: () => {},
