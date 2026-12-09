@@ -39,4 +39,4 @@ The assessment is stored as ordinary CARE questionnaire answers, so no extra ser
 
 ---
 
-For developers: [DEVELOPMENT.md](DEVELOPMENT.md) covers setup, building, styling and the body map artwork, and [SCHEMA.md](SCHEMA.md) describes the saved data. Licensed under MIT.
+For developers: [DEVELOPMENT.md](https://github.com/ohcnetwork/care_pressure_sore_fe/blob/care-3.1/DEVELOPMENT.md) covers setup, building, styling and the body map artwork, and [SCHEMA.md](https://github.com/ohcnetwork/care_pressure_sore_fe/blob/care-3.1/SCHEMA.md) describes the saved data. Licensed under MIT.
